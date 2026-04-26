@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HireOS — India's AI Hiring Operating System</title>
+<meta name="description" content="HireOS automates your entire hiring pipeline using AI.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+:root {
+  --black:#0a0a0a;
+  --white:#fff;
+  --gray-50:#f9f9f8;
+  --gray-400:#9a9890;
+  --gray-600:#5c5b56;
+  --accent-mid:#2d9e6e;
+  --border:rgba(0,0,0,0.08);
+}
+
+body {
+  font-family:'Inter',sans-serif;
+  background:#fff;
+  color:#000;
+  line-height:1.7;
+}
+
+/* NAV */
+nav {
+  position:sticky;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2rem;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+}
+
+.logo {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:22px;
+}
+.logo span { color:var(--accent-mid); }
+
+/* BUTTONS */
+.btn {
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  border:none;
+}
+.btn-dark { background:#000; color:#fff; }
+.btn-ghost { background:transparent; border:1px solid #ccc; }
+
+/* HERO */
+.hero {
+  text-align:center;
+  padding:6rem 1rem;
+}
+
+h1 {
+  font-family:'Syne',sans-serif;
+  font-size:60px;
+  font-weight:800;
+  line-height:1.2; /* 🔥 EDIT THIS */
+}
+
+.green { color:var(--accent-mid); }
+
+.hero-desc {
+  margin-top:1rem;
+  color:var(--gray-600);
+}
+
+/* CTA */
+.cta {
+  background:#000;
+  color:#fff;
+  text-align:center;
+  padding:4rem 1rem;
+}
+
+.cta input {
+  padding:10px;
+  margin-right:10px;
+}
+
+/* FOOTER */
+footer {
+  padding:1rem;
+  text-align:center;
+  border-top:1px solid var(--border);
+}
+
+/* MODAL */
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+}
+
+.overlay.show { display:flex; }
+
+.modal {
+  background:#fff;
+  padding:2rem;
+  border-radius:10px;
+  width:300px;
+}
+
+.modal input {
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Hire<span>OS</span></div>
+  <div>
+    <button class="btn btn-ghost" onclick="openModal()">Login</button>
+    <button class="btn btn-dark" onclick="openModal()">Join</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>
+    Hire smarter.<br>
+    <span class="green">Not harder.</span>
+  </h1>
+
+  <p class="hero-desc">
+    AI-powered hiring platform for modern companies.
+  </p>
+
+  <div style="margin-top:2rem;">
+    <button class="btn btn-dark" onclick="openModal()">Start Hiring</button>
+    <button class="btn btn-ghost">Find Jobs</button>
+  </div>
+</div>
+
+<div class="cta">
+  <h2>Join waitlist</h2>
+  <input type="email" id="email" placeholder="your@email.com">
+  <button class="btn btn-dark" onclick="submitEmail()">Join</button>
+  <p id="msg"></p>
+</div>
+
+<footer>
+  © 2025 HireOS
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3>Join HireOS</h3>
+    <input type="text" id="name" placeholder="Your name">
+    <input type="email" id="mail" placeholder="Your email">
+    <button class="btn btn-dark" onclick="submitForm()">Submit</button>
+  </div>
+</div>
+
+<script>
+function openModal(){
+  document.getElementById("overlay").classList.add("show");
+}
+
+document.getElementById("overlay").addEventListener("click",function(e){
+  if(e.target===this){
+    this.classList.remove("show");
+  }
+});
+
+function submitForm(){
+  let name=document.getElementById("name").value;
+  let email=document.getElementById("mail").value;
+
+  if(!name||!email){
+    alert("Fill all fields");
+    return;
+  }
+
+  alert("You're on the list!");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function submitEmail(){
+  let email=document.getElementById("email").value;
+
+  if(!email){
+    alert("Enter email");
+    return;
+  }
+
+  document.getElementById("msg").innerText="You're on the list!";
+}
+</script>
+
+</body>
+</html>
